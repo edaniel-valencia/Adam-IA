@@ -41,9 +41,9 @@
 
 Descarga el instalador correspondiente a tu sistema operativo desde las descargas de este repositorio:
 
-- 🪟 **Windows**: [**Descargar Adam IA 1.0.7 (.exe)**](https://github.com/edaniel-valencia/Adam-IA/releases/download/1.0.7/Adam.IA.Setup.1.0.7.exe)
-- 🍎 **macOS (Apple Silicon - M1/M2/M3/M4)**: [**Descargar Adam IA 1.0.7 (.dmg ARM64)**](https://github.com/edaniel-valencia/Adam-IA/releases/download/1.0.7/Adam.IA-1.0.7-arm64.dmg)
-- 🍏 **macOS (Intel)**: [**Descargar Adam IA 1.0.7 (.dmg x64)**](https://github.com/edaniel-valencia/Adam-IA/releases/download/1.0.7/Adam.IA-1.0.7.dmg)
+- 🪟 **Windows**: [**Descargar Adam IA 1.0.8 (.exe)**](https://github.com/edaniel-valencia/Adam-IA/releases/download/1.0.8/Adam.IA.Setup.1.0.8.exe)
+- 🍎 **macOS (Apple Silicon - M1/M2/M3/M4)**: [**Descargar Adam IA 1.0.8 (.dmg ARM64)**](https://github.com/edaniel-valencia/Adam-IA/releases/download/1.0.8/Adam.IA-1.0.8-arm64.dmg)
+- 🍏 **macOS (Intel)**: [**Descargar Adam IA 1.0.8 (.dmg x64)**](https://github.com/edaniel-valencia/Adam-IA/releases/download/1.0.8/Adam.IA-1.0.8.dmg)
 
 ### Opción 2: Compilar desde el Código Fuente (Desarrolladores)
 Si deseas ejecutar o compilar el proyecto tú mismo en un entorno local, asegúrate de tener instalados **[Node.js](https://nodejs.org/)** y **[Git](https://git-scm.com/)**. Luego sigue estos pasos:
