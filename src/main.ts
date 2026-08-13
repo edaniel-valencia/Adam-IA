@@ -64,11 +64,14 @@ if (!gotTheLock) {
     });
 
     app.on('ready', () => {
-    // Hemos eliminado la modificación del User-Agent en TODAS las IAs.
-    // Esto asegura que el inicio de sesión de Google (y otros métodos de auth)
-    // funcionen de manera nativa sin desencadenar bloqueos de seguridad o Passkeys
-    // en ninguna plataforma, tal como funcionaba en deepseek-desktop.
-
+    // Remove "Electron" and the app name from the User-Agent to prevent 
+    // platforms like WhatsApp Web from blocking the webview.
+    // This also helps with Google Auth which often blocks raw Electron user agents.
+    const defaultUserAgent = session.defaultSession.getUserAgent();
+    app.userAgentFallback = defaultUserAgent
+        .replace(/adam-ia\/[A-Za-z0-9\-\.]+ /g, '')
+        .replace(/Adam IA\/[A-Za-z0-9\-\.]+ /g, '')
+        .replace(/Electron\/[A-Za-z0-9\-\.]+ /g, '');
     if (process.platform === 'darwin' && app.dock) {
         app.dock.setIcon(path.join(__dirname, '..', 'public', 'icon.png'));
     }

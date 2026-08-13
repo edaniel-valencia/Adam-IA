@@ -22,7 +22,7 @@ export class AIController {
             );
         });
 
-        const staticAIs = ['deepseek', 'chatgpt', 'gemini', 'claude', 'kimi', 'copilot', 'canva', 'venturikit', 'perplexity'];
+        const staticAIs = ['deepseek', 'chatgpt', 'gemini', 'claude', 'kimi', 'copilot', 'canva', 'venturikit', 'perplexity', 'facebook', 'tiktok', 'instagram', 'x'];
         staticAIs.forEach(id => {
             if (this.model.isDefaultDeleted(id)) {
                 this.view.hideDefaultAI(id);
@@ -435,7 +435,7 @@ export class AIController {
     }
 
     private deleteAI(id: string): void {
-        const staticAIs = ['deepseek', 'chatgpt', 'gemini', 'claude', 'kimi', 'copilot', 'canva', 'venturikit', 'perplexity'];
+        const staticAIs = ['deepseek', 'chatgpt', 'gemini', 'claude', 'kimi', 'copilot', 'canva', 'venturikit', 'perplexity', 'facebook', 'tiktok', 'instagram', 'x'];
         
         if (staticAIs.includes(id)) {
             if (!confirm(`¿Estás seguro de que quieres eliminar la plataforma por defecto "${id}"?`)) {
@@ -474,7 +474,7 @@ export class AIController {
     private openEditModal(id: string): void {
         let ai = this.model.getById(id);
         if (!ai) {
-            const staticAIs = ['deepseek', 'chatgpt', 'gemini', 'claude', 'kimi', 'copilot', 'canva', 'venturikit', 'perplexity'];
+            const staticAIs = ['deepseek', 'chatgpt', 'gemini', 'claude', 'kimi', 'copilot', 'canva', 'venturikit', 'perplexity', 'facebook', 'tiktok', 'instagram', 'x'];
             if (staticAIs.includes(id)) {
                 const card = document.querySelector(`.ai-card[data-target="${id}"]`);
                 const name = card ? (card.querySelector('h3')?.textContent || id) : id;

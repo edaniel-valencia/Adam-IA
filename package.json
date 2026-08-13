@@ -56,9 +56,6 @@
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "license": "LICENSE",
-      "installerIcon": "public/icon.png",
-      "uninstallerIcon": "public/icon.png",
-      "installerHeaderIcon": "public/icon.png",
       "installerSidebar": "public/donate-adam.png",
       "uninstallerSidebar": "public/donate-adam.png",
       "include": "installer.nsh"

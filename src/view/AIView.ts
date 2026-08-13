@@ -158,7 +158,11 @@ export class AIView {
                 claude: 'Claude',
                 canva: 'Canva',
                 venturikit: 'Venturikit',
-                perplexity: 'Perplexity'
+                perplexity: 'Perplexity',
+                facebook: 'Facebook',
+                tiktok: 'TikTok',
+                instagram: 'Instagram',
+                x: 'X'
             };
             const customItem = customIAs.find(item => item.id === screen);
             if (this.activeAiNameLabel) {
@@ -335,7 +339,7 @@ export class AIView {
 
     // Custom AI Webview & Sidebar Injection
     public injectCustomAI(data: CardData, url: string): void {
-        const staticAIs = ['deepseek', 'chatgpt', 'gemini', 'claude', 'kimi', 'copilot', 'canva', 'venturikit', 'perplexity'];
+        const staticAIs = ['deepseek', 'chatgpt', 'gemini', 'claude', 'kimi', 'copilot', 'canva', 'venturikit', 'perplexity', 'facebook', 'tiktok', 'instagram', 'x'];
         if (staticAIs.includes(data.id)) {
             // Update sidebar item
             const li = document.getElementById(`menu-${data.id}`) || document.querySelector(`.menu-item[data-target="${data.id}"]`);
@@ -469,7 +473,7 @@ export class AIView {
     }
 
     public removeCustomAIDOM(id: string): void {
-        const staticAIs = ['deepseek', 'chatgpt', 'gemini', 'claude', 'kimi', 'copilot', 'canva', 'venturikit', 'perplexity'];
+        const staticAIs = ['deepseek', 'chatgpt', 'gemini', 'claude', 'kimi', 'copilot', 'canva', 'venturikit', 'perplexity', 'facebook', 'tiktok', 'instagram', 'x'];
         if (staticAIs.includes(id)) {
             return;
         }

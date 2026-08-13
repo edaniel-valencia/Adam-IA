@@ -96,7 +96,7 @@ export class AIModel {
             this.save();
             return this.customIAs[index];
         } else {
-            const staticAIs = ['deepseek', 'chatgpt', 'gemini', 'claude', 'kimi', 'copilot', 'canva', 'venturikit', 'perplexity'];
+            const staticAIs = ['deepseek', 'chatgpt', 'gemini', 'claude', 'kimi', 'copilot', 'canva', 'venturikit', 'perplexity', 'facebook', 'tiktok', 'instagram', 'x'];
             if (staticAIs.includes(id)) {
                 const newAI: CustomAI = { id, name, url, color, iconBase64, categoryId };
                 this.customIAs.push(newAI);
