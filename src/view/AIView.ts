@@ -469,6 +469,11 @@ export class AIView {
     }
 
     public removeCustomAIDOM(id: string): void {
+        const staticAIs = ['deepseek', 'chatgpt', 'gemini', 'claude', 'kimi', 'copilot', 'canva', 'venturikit', 'perplexity'];
+        if (staticAIs.includes(id)) {
+            return;
+        }
+        
         const webview = document.getElementById(`wv-${id}`);
         const sidebarItem = document.getElementById(`menu-${id}`);
         const card = document.getElementById(`card-${id}`);
@@ -526,16 +531,15 @@ export class AIView {
             aiCards.forEach(card => {
                 if ((card as HTMLElement).style.display === 'none') return;
                 
-                if (!card.classList.contains('custom-ai')) {
+                const id = card.getAttribute('data-target');
+                const aiData = customAIs.find(ai => ai.id === id);
+
+                if (aiData && aiData.categoryId && groups[aiData.categoryId]) {
+                    groups[aiData.categoryId].push(card as HTMLElement);
+                } else if (!card.classList.contains('custom-ai')) {
                     groups['base'].push(card as HTMLElement);
                 } else {
-                    const id = card.getAttribute('data-target');
-                    const aiData = customAIs.find(ai => ai.id === id);
-                    if (aiData && aiData.categoryId && groups[aiData.categoryId]) {
-                        groups[aiData.categoryId].push(card as HTMLElement);
-                    } else {
-                        groups['uncategorized'].push(card as HTMLElement);
-                    }
+                    groups['uncategorized'].push(card as HTMLElement);
                 }
             });
             
