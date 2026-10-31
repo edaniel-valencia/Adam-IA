@@ -4,7 +4,7 @@
   "type": "module",
   "main": "dist-js/main.js",
   "scripts": {
-    "start": "tsc && electron .",
+    "start": "tsc && node scripts/start.cjs",
     "test": "echo \"Error: no test specified\" && exit 1",
     "build": "tsc && electron-builder",
     "build-ts": "tsc",
@@ -17,7 +17,7 @@
   "devDependencies": {
     "@types/node": "^26.2.0",
     "electron": "^43.3.0",
-    "electron-builder": "^26.15.3",
+    "electron-builder": "^20.23.1",
     "typescript": "^7.0.2"
   },
   "repository": {
@@ -35,7 +35,8 @@
       "dist-js/**/*",
       "index.html",
       "index.css",
-      "public/**/*"
+      "public/**/*",
+      "!public/img-github/**"
     ],
     "icon": "public/icon.png",
     "win": {

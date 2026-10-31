@@ -15,7 +15,68 @@ import { session } from 'electron';
 // Disable security warnings in dev mode (they don't show in prod anyway)
 process.env['ELECTRON_DISABLE_SECURITY_WARNINGS'] = 'true';
 
-// We dynamically generate the User-Agent in app.on('ready') instead of hardcoding Firefox.
+// ─── Compatibilidad con "Iniciar sesión con Google" ────────────────────────────
+// Google bloquea el login en navegadores embebidos ("Este navegador o aplicación
+// puede no ser seguro") detectando el User-Agent por defecto de Electron, que
+// contiene "Electron/x.y.z" y el nombre de la app, y los client hints Sec-CH-UA.
+//  1. Para todos los sitios usamos un User-Agent de Chrome limpio (sin "Electron").
+//  2. Solo para accounts.google.com usamos un User-Agent de Firefox y quitamos los
+//     headers Sec-CH-UA*, que es la combinación que Google acepta en apps embebidas.
+// Así funciona el login con Google en ChatGPT, Claude, Canva, Gemini, VenturiKit, etc.
+
+function platformToken(): string {
+    if (process.platform === 'darwin') return 'Macintosh; Intel Mac OS X 10_15_7';
+    if (process.platform === 'win32') return 'Windows NT 10.0; Win64; x64';
+    return 'X11; Linux x86_64';
+}
+
+function firefoxPlatformToken(): string {
+    if (process.platform === 'darwin') return 'Macintosh; Intel Mac OS X 10.15';
+    if (process.platform === 'win32') return 'Windows NT 10.0; Win64; x64';
+    return 'X11; Linux x86_64';
+}
+
+const CHROME_MAJOR = (process.versions.chrome || '140').split('.')[0];
+const CHROME_UA = `Mozilla/5.0 (${platformToken()}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${CHROME_MAJOR}.0.0.0 Safari/537.36`;
+const FIREFOX_UA = `Mozilla/5.0 (${firefoxPlatformToken()}; rv:140.0) Gecko/20100101 Firefox/140.0`;
+
+const GOOGLE_AUTH_HOSTS = ['accounts.google.com', 'accounts.youtube.com'];
+
+function isGoogleAuthUrl(rawUrl: string): boolean {
+    try {
+        const host = new URL(rawUrl).hostname;
+        return GOOGLE_AUTH_HOSTS.includes(host);
+    } catch {
+        return false;
+    }
+}
+
+// User-Agent por defecto para cualquier sesión/partición (persist:chatgpt, persist:claude, ...)
+app.userAgentFallback = CHROME_UA;
+
+const patchedSessions = new WeakSet<Electron.Session>();
+
+function patchSessionForGoogleLogin(ses: Electron.Session) {
+    if (patchedSessions.has(ses)) return;
+    patchedSessions.add(ses);
+
+    ses.setUserAgent(CHROME_UA);
+
+    ses.webRequest.onBeforeSendHeaders(
+        { urls: GOOGLE_AUTH_HOSTS.map(h => `*://${h}/*`) },
+        (details, callback) => {
+            const headers = details.requestHeaders;
+            for (const key of Object.keys(headers)) {
+                if (key.toLowerCase().startsWith('sec-ch-ua')) delete headers[key];
+            }
+            headers['User-Agent'] = FIREFOX_UA;
+            callback({ requestHeaders: headers });
+        }
+    );
+}
+
+// Cada <webview> con partition="persist:..." crea su propia sesión: la parcheamos al crearse.
+app.on('session-created', (ses) => patchSessionForGoogleLogin(ses));
 
 function createMainWindow() {
     mainWindow = new BrowserWindow({
@@ -64,10 +125,8 @@ if (!gotTheLock) {
     });
 
     app.on('ready', () => {
-    // Hemos eliminado la modificación del User-Agent en TODAS las IAs.
-    // Esto asegura que el inicio de sesión de Google (y otros métodos de auth)
-    // funcionen de manera nativa sin desencadenar bloqueos de seguridad o Passkeys
-    // en ninguna plataforma, tal como funcionaba en deepseek-desktop.
+    // Asegura el parche también en la sesión por defecto (ver patchSessionForGoogleLogin).
+    patchSessionForGoogleLogin(session.defaultSession);
 
     if (process.platform === 'darwin' && app.dock) {
         app.dock.setIcon(path.join(__dirname, '..', 'public', 'icon.png'));
@@ -141,6 +200,15 @@ app.on('before-quit', () => {
 
 // Intercept window open requests in webviews and main window and redirect them to default browser, EXCEPT auth popups
 app.on('web-contents-created', (event, contents) => {
+    // navigator.userAgent también debe coincidir con el header: Firefox en
+    // accounts.google.com y Chrome limpio en el resto de páginas.
+    contents.setUserAgent(CHROME_UA);
+    contents.on('did-start-navigation', (details) => {
+        if (!details.isMainFrame) return;
+        const desired = isGoogleAuthUrl(details.url) ? FIREFOX_UA : CHROME_UA;
+        if (contents.getUserAgent() !== desired) contents.setUserAgent(desired);
+    });
+
     contents.setWindowOpenHandler((details) => {
         const url = details.url.toLowerCase();
         
