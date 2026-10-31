@@ -125,9 +125,20 @@ if (!gotTheLock) {
     });
 
     app.on('ready', () => {
+<<<<<<< HEAD
     // Asegura el parche también en la sesión por defecto (ver patchSessionForGoogleLogin).
     patchSessionForGoogleLogin(session.defaultSession);
 
+=======
+    // Remove "Electron" and the app name from the User-Agent to prevent 
+    // platforms like WhatsApp Web from blocking the webview.
+    // This also helps with Google Auth which often blocks raw Electron user agents.
+    const defaultUserAgent = session.defaultSession.getUserAgent();
+    app.userAgentFallback = defaultUserAgent
+        .replace(/adam-ia\/[A-Za-z0-9\-\.]+ /g, '')
+        .replace(/Adam IA\/[A-Za-z0-9\-\.]+ /g, '')
+        .replace(/Electron\/[A-Za-z0-9\-\.]+ /g, '');
+>>>>>>> c400bc7ae6003bb68eec17ba8926ef58694c0130
     if (process.platform === 'darwin' && app.dock) {
         app.dock.setIcon(path.join(__dirname, '..', 'public', 'icon.png'));
     }

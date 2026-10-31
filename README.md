@@ -54,7 +54,13 @@
 
 ---
 
+<<<<<<< HEAD
 ## 🌟 Características
+=======
+- 🪟 **Windows**: [**Descargar Adam IA 1.0.8 (.exe)**](https://github.com/edaniel-valencia/Adam-IA/releases/download/1.0.8/Adam.IA.Setup.1.0.8.exe)
+- 🍎 **macOS (Apple Silicon - M1/M2/M3/M4)**: [**Descargar Adam IA 1.0.8 (.dmg ARM64)**](https://github.com/edaniel-valencia/Adam-IA/releases/download/1.0.8/Adam.IA-1.0.8-arm64.dmg)
+- 🍏 **macOS (Intel)**: [**Descargar Adam IA 1.0.8 (.dmg x64)**](https://github.com/edaniel-valencia/Adam-IA/releases/download/1.0.8/Adam.IA-1.0.8.dmg)
+>>>>>>> c400bc7ae6003bb68eec17ba8926ef58694c0130
 
 - **Todas tus IAs en una sola ventana**: interfaz de escritorio con tema oscuro y barra lateral para cambiar de plataforma con un clic.
 - **Sesiones aisladas y persistentes**: cada herramienta usa su propia partición (`persist:<id>`). Tus inicios de sesión se guardan entre reinicios y no se cruzan entre plataformas.
